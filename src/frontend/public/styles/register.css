@@ -1,0 +1,257 @@
+:root {
+    /* Bảng màu gốc — cố định, dark mode KHÔNG ghi đè 4 màu này */
+    --mau-teal-dam: #356D65;
+    --mau-dao: #f1cbb5;
+    --mau-kem: #f7ecdf;
+    --mau-trang: #ffffff;
+
+    /* Lớp vai trò — đồng bộ với style.css */
+    --nen-chinh: var(--mau-kem);
+    --nen-phu: var(--mau-trang);
+    --nen-header: var(--mau-teal-dam);
+    --nen-dai: var(--mau-dao);
+    --nen-hover: var(--mau-dao);
+    --chu-chinh: #23423B;
+    --chu-phu: #5F7A72;
+    --chu-tren-dam: var(--mau-trang);
+    --chu-tren-hover: #23423B;
+    --vien: #E2D3BE;
+
+    /* Bộ biến trang auth — dùng CHUNG tên và giá trị với login.css
+       để trang đăng nhập và đăng ký không bao giờ lệch màu nhau.
+       Thiết kế auth là nền tối cố định ở cả 2 chế độ. */
+    --nen-login: linear-gradient(135deg, #23423B 0%, #14231F 100%);
+    --the-login: rgba(30, 51, 46, 0.96);
+    --vien-login: #3A5A52;
+    --chu-login: var(--mau-kem);
+    --chu-login-phu: #A8BDB5;
+}
+body.dark-mode {
+    /* Chỉ ghi đè lớp vai trò, 4 màu gốc giữ nguyên */
+    --nen-chinh: #14231F;
+    --nen-phu: #1E332E;
+    --nen-header: #225046;
+    --nen-dai: #203A34;
+    --nen-hover: #E3AC85;
+    --chu-chinh: var(--mau-kem);
+    --chu-phu: #A8BDB5;
+    --chu-tren-dam: var(--mau-kem);
+    --chu-tren-hover: #22423B;
+    --vien: #33524A;
+
+    /* Trang auth ở chế độ tối: chìm sâu thêm 1 nấc */
+    --nen-login: linear-gradient(135deg, #1A2E29 0%, #0F1B17 100%);
+    --the-login: rgba(24, 40, 36, 0.97);
+    --vien-login: #33524A;
+}
+*{
+    box-sizing: border-box;
+}
+body{
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--nen-login);
+    color: var(--chu-login);
+    min-height: 100vh;
+}
+
+
+.register-page-wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.register-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.register-card {
+    background-color: var(--the-login);
+    border: 1px solid var(--vien-login);
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    max-width: 850px;
+    width: 100%;
+    overflow: hidden;
+    /* các item con (register-left / image-login-anime) mặc định của grid là
+       align-items: stretch -> 2 cột sẽ tự cao bằng nhau theo hàng, không cần set thêm gì */
+}
+
+.register-left {
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.register-left h2 {
+    margin: 0 0 24px 0;
+    font-size: 1.6rem;
+    color: var(--mau-dao);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* ========== FORM ĐĂNG KÝ — style lại thay vì dùng input mặc định ========== */
+.form-group {
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 0.85rem;
+    color: var(--chu-login-phu);
+    font-weight: 500;
+    letter-spacing: 0.3px;
+}
+
+.form-group input {
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(247, 236, 223, 0.25);
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-size: 0.95rem;
+    color: var(--chu-login);
+    outline: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input::placeholder {
+    color: rgba(247, 236, 223, 0.4);
+}
+
+.form-group input:hover {
+    border-color: rgba(247, 236, 223, 0.45);
+}
+
+.form-group input:focus {
+    border-color: var(--mau-dao);
+    background-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 0 3px rgba(241, 203, 181, 0.18);
+}
+
+.field-error {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.85rem;
+    color: #E8A08D; /* đỏ lỗi — màu ngữ nghĩa, đồng bộ với .alert-danger bên login */
+}
+
+.terms-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 24px;
+    font-size: 0.9rem;
+    color: var(--chu-login-phu);
+}
+
+.terms-row label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.terms-row input[type="checkbox"] {
+    accent-color: #4A9A8D; /* teal sáng — teal gốc trên nền thẻ tối sẽ khó thấy */
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+.terms-row a {
+    color: var(--mau-dao);
+    text-decoration: none;
+}
+
+.terms-row a:hover {
+    text-decoration: underline;
+}
+
+/* nút đăng ký — thêm hover/active vì hiện chưa có hiệu ứng */
+.register-left .btn-register {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(90deg, var(--mau-teal-dam), #225046);
+    color: var(--mau-trang);
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: filter 0.2s, transform 0.1s;
+}
+
+.register-left .btn-register:hover {
+    filter: brightness(1.15);
+}
+
+.register-left .btn-register:active {
+    transform: translateY(1px);
+}
+
+.register-left .register-link {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.9rem;
+    color: var(--chu-login-phu);
+}
+
+.register-left .register-link a {
+    color: var(--mau-dao);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.register-left .register-link a:hover {
+    text-decoration: underline;
+}
+
+/* ========== CỘT ẢNH — lấp đầy đúng khung chứa ========== */
+.image-register-anime {
+    background: var(--mau-teal-dam);
+    border-left: 1px solid rgba(247, 236, 223, 0.25);
+    padding: 24px;             /* thêm chút đệm để ảnh không dính sát viền khi dùng contain */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.image-register-anime img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;       /* thay cover -> không còn crop mất nội dung ảnh nữa */
+    border-radius: 8px;
+    display: block;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+    .register-card {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+    }
+
+    .image-register-anime {
+        border-left: none;
+        border-top: 1px solid rgba(247, 236, 223, 0.25);
+        min-height: 220px;   /* bắt buộc phải có, vì ở mobile 2 cột tách thành 2 hàng riêng,
+                                 height:100% của ảnh sẽ không còn chỗ dựa (grid stretch chỉ hoạt động
+                                 khi 2 phần tử cùng 1 hàng) */
+    }
+}
