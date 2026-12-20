@@ -1,0 +1,412 @@
+:root {
+    /* Bảng màu gốc — cố định, dark mode KHÔNG ghi đè 4 màu này */
+    --mau-teal-dam: #356D65;
+    --mau-dao: #f1cbb5;
+    --mau-kem: #f7ecdf;
+    --mau-trang: #ffffff;
+
+    /* Bảng mận-kem đo từ trang mẫu Sĩ gửi 20/12/2026 — đồng bộ Header với trang chủ */
+    --mau-man-dam: #382C42;           /* nút chính, menu user */
+    --mau-man: #44314E;               /* chữ tiêu đề */
+    --mau-kem-am: #FAF8F4;            /* nền trang + header */
+    --mau-lavender: #EBE0E8;          /* nền hover, panel phụ */
+
+    /* Lớp vai trò — bản sáng */
+    --nen-chinh: var(--mau-kem-am);   /* nền trang */
+    --nen-phu: var(--mau-trang);      /* thẻ, menu, ô input */
+    --nen-header: var(--mau-kem-am);
+    --nen-header-mo: rgba(250, 248, 244, 0.88); /* header dính + mờ khi cuộn */
+    --nen-dai: #F2E5D5;               /* dải header dưới: kem đào */
+    --nen-dai-mo: rgba(242, 229, 213, 0.88);
+    --nen-hover: var(--mau-lavender); /* nền khi hover trong menu */
+    --chu-chinh: var(--mau-man);
+    --chu-phu: #716079;
+    --chu-nhan: #705078;              /* chữ nhấn: nav hover/active */
+    --chu-tren-dam: var(--mau-trang); /* chữ nằm trên nền mận đậm (nút, menu user) */
+    --chu-tren-hover: var(--mau-man); /* chữ nằm trên nền lavender hover */
+    --vien: #E8DFD3;
+}
+body.dark-mode {
+    /* Dark mode chỉ ghi đè lớp vai trò, 4 màu gốc giữ nguyên */
+    --nen-chinh: #1D1424;
+    --nen-phu: #2A1E33;
+    --nen-header: #241830;
+    --nen-header-mo: rgba(36, 24, 48, 0.88);
+    --nen-dai: #2A1E33;
+    --nen-dai-mo: rgba(42, 30, 51, 0.88);
+    --nen-hover: #42304D;
+    --chu-chinh: #F2E7F0;
+    --chu-phu: #B3A0B5;
+    --chu-nhan: #C9A8CC;
+    --chu-tren-dam: var(--mau-trang);
+    --chu-tren-hover: #F2E7F0;
+    --vien: #42304D;
+}
+body{
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    background-color: var(--nen-chinh);
+    color: var(--chu-chinh);
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/*
+    Chỉnh header 100% chiều ngang, không có margin và padding, nền màu thương hiệu
+    Chỉnh lại header 2 tầng
+    Full viền cho header
+ */
+header{
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--nen-header-mo);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    box-shadow: 0 1px 0 var(--vien);
+}
+/*
+Header ở trên
+ */
+.header-top{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;padding: 0.5rem 2rem;
+    background-color: transparent;
+}
+
+/*
+Header ở dưới
+Chỉnh cho darkmode và lang về bên phải còn thanh tìm kiếm về giữa
+ */
+.header-bottom{
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 0.8rem 2rem;
+    background-color: var(--nen-dai-mo);
+    border-top: 1px solid var(--vien);
+
+}
+
+/*
+ CSS PHẦN TRÊN HEADER
+ */
+/*
+xử lý hình ảnh
+chỉnh lại kích thước
+*/
+.logo-buffalo img{
+    height: 48px;
+    width: auto;
+    display: block;
+}
+/* Logo NoLinre: ban man dam cho nen sang, ban kem cho che do toi */
+.logo-buffalo .logo-toi{
+    display: none;
+}
+body.dark-mode .logo-buffalo .logo-sang{
+    display: none;
+}
+body.dark-mode .logo-buffalo .logo-toi{
+    display: block;
+}
+/*
+loại bỏ các mục chấm ở trước mỗi thành phần trong danh sách
+ */
+.nav_menu ul{
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+/*
+Chỉnh cho các đề mục nằm ngang
+ */
+.nav_menu >ul{
+    display: flex;
+    gap: 2rem; /* khoảng cách giữa các đề mục */
+    align-items: center;
+}
+/*
+Chỉnh cho các đề mục trong danh sách đều màu trắng
+loại bỏ gạch dưới mỗi đề mục
+ */
+.nav_menu li a {
+    color: var(--chu-phu);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+/*
+Hover màu cho các đề mục
+ */
+.nav_menu li a:hover{
+    color: var(--chu-nhan);
+}
+.genre-dropdown {
+    position: relative;
+}
+/* Cầu nối liền mạch: chiếm khoảng trống giữa nút và menu */
+.genre-dropdown::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: 15px;  /* Cầu nối che khoảng cách */
+}
+.genre-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: auto;
+    right: 0;
+    background: var(--nen-phu);
+    min-width: 500px;
+    padding: 15px 20px;
+    border: 1px solid var(--vien);
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(56, 44, 66, 0.14);
+    list-style: none;
+
+    /* Grid 3 cột */
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px 20px;
+
+    /* Ẩn mượt */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.2s ease;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+/*
+chỉnh cho đề mục căn giữa, màu sắc, padding, font-size, hover background
+ */
+.genre-dropdown-menu li a{
+    display:flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    color: var(--chu-chinh);
+    text-decoration: none;
+    font-size: 14px;
+    transition: background 0.15s;
+}
+
+/* Hiện khi hover vào cả nút lẫn cầu nối */
+.genre-dropdown:hover .genre-dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+/*
+Chỉnh hover cho đề mục ngôn ngữ
+ */
+.genre-dropdown-menu li a:hover{
+    background: var(--nen-hover);
+    color: var(--chu-tren-hover);
+}
+/*
+Chỉnh phần avt
+ */
+.user-toogle {
+    display: inline-flex;      /* thay vì inline mặc định */
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px 6px 6px; /* nới rộng ra hẳn, không còn ôm sát avatar */
+    border-radius: 999px;
+    border: 1px solid var(--vien);
+    background-color: rgba(255, 255, 255, 0.55);
+    color: var(--chu-chinh);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.user-toogle:hover {
+    background-color: var(--nen-hover);
+    border-color: #D9CBB6;
+}
+.user-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;        /* chỉ áp riêng cho ảnh, ảnh luôn vuông 32x32 -> tròn hoàn hảo */
+    object-fit: cover;         /* ép ảnh vào khung tròn đúng tỉ lệ, không méo */
+    box-sizing: border-box;    /* nếu có thêm border, border tính vào trong 32px thay vì đội kích thước box ra ngoài làm lệch vuông */
+    display: block;
+    flex-shrink: 0;            /* chặn avatar bị bóp méo khi tên user dài, .user-toogle là flex */
+}
+.user-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    background-color: var(--mau-man-dam);
+    border-radius: 16px;
+    list-style: none;
+    min-width: 150px;
+    z-index: 1000;
+}
+
+.user-dropdown:hover .user-menu{
+    display: block;
+}
+.user-menu li a{
+    display:flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    color: var(--chu-tren-dam);
+    text-decoration: none;
+    font-size: 14px;
+    transition: background 0.15s;
+}
+.user-menu li a:hover{
+    background: var(--nen-hover);
+    color: var(--chu-tren-hover);
+}
+.user-menu { display: none; }
+.user-dropdown.active .user-menu { display: block; }
+
+
+/*
+ CSS PHẦN DƯỚI HEADER
+ */
+/*
+Chỉnh lại kích thước của thanh input
+chỉnh vị trí của từng phần
+ */
+.search-box{
+    position: absolute;
+    display: flex;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 600px;
+    width: 100%;
+    margin: 0;
+}
+/*
+Màu của thanh input và button, bo tròn 2 đầu
+ */
+.search-box input{
+    flex: 1;
+    padding: 10px 18px;
+    border: 1px solid var(--vien);
+    border-radius: 999px 0 0 999px;
+    outline: none;
+    background-color: var(--nen-phu);
+    color: var(--chu-chinh);
+}
+/*
+CHỉnh sửa liên quan đến button tìm kiếm
+ */
+.search-box button{
+    padding: 10px 22px;
+    border:none;
+    background-color: var(--mau-man-dam);
+    color: var(--chu-tren-dam);
+    font-weight: 600;
+    border-radius: 0 999px 999px 0;
+    transition: background-color 0.25s ease;
+    cursor: pointer;
+}
+/*
+Chỉnh sửa liên quan đến các tiện ích ở bên phải header dưới
+ */
+.header-utils{
+    display: flex;
+    gap: 1rem;
+}
+/*
+cSS cho phần darkmode
+ */
+.btn-darkmode{
+
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px;
+    transition: transform 0.2s;
+}
+/*
+hover cho phần darkmode
+ */
+.btn-darkmode:hover{
+    transform: scale(1.1);
+}
+/*
+css PHẦN language
+ */
+.lang-dropdown{
+    position: relative;
+}
+/*
+Chỉnh button của language toggle, bỏ nền và viền, chỉnh kích thước font và con trỏ chuột
+ */
+.lang-toggle{
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px;
+}
+/*
+Chỉnh danh sách ngôn ngữ, ẩn mặc định, hiển thị khi toggle
+ */
+.lang-menu{
+    display:none;
+    position: absolute;
+    top: calc(100% + 10px); /* chỉnh cho nó ngay ở dưới nút*/
+    right: 0; /* cho danh sách ngay sát phía phải icon */
+    background-color: var(--nen-phu);
+    border: 1px solid var(--vien);
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(56, 44, 66, 0.14);
+    list-style: none;
+    padding: 8px 0;
+    min-width: 200px;
+    z-index: 1000;
+}
+/*
+Chỉnh cho danh sách ngôn ngữ hiển thị khi toggle
+ */
+.lang-menu.show{
+    display: block;
+}
+/*
+chỉnh cho đề mục căn giữa, màu sắc, padding, font-size, hover background
+ */
+.lang-menu li a{
+    display:flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    color: var(--chu-chinh);
+    text-decoration: none;
+    font-size: 14px;
+    transition: background 0.15s;
+}
+/*
+Chỉnh hover cho đề mục ngôn ngữ
+ */
+.lang-menu li a:hover{
+    background: var(--nen-hover);
+    color: var(--chu-tren-hover);
+}
+/*
+chỉnh icon nhỏ trong phần danh sách
+ */
+.lang-icon{
+    font-size: 18px;
+    width: 24px;
+    text-align: center;
+}
