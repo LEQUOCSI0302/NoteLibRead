@@ -14,7 +14,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
-@Table(name = "work")
+@Table(name = "works")
 @Data
 public class Work {
     @Id
