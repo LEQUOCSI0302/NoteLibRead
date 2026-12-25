@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import type { LibraryItem, LibraryStatus } from "../types";
+import type { LibraryItem, LibraryStatus } from "../../types";
 import "./library.css";
 
 // Tủ truyện cá nhân: lõi ban đầu của NoteLibRead.

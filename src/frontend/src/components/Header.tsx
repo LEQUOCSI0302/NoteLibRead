@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
 import { toggleTheme } from "../store/themeSlice";
-import { logoutUser } from "../store/authSlice";
+import {loginSuccess, logoutUser} from "../store/authSlice";
 import { fetchGenres } from "../store/genreSlice";
 
 // Header chuyển từ templates/layout/header.html + static/js/header.js sang React:
@@ -22,7 +22,7 @@ export default function Header() {
 
   const langRef = useRef<HTMLDivElement>(null);
   const userRef = useRef<HTMLLIElement>(null);
-
+  const handleScrollToTop = () => window.scrollTo( {top: 0, behavior: "smooth" } );
   // Lấy danh sách thể loại thật từ backend — qua thunk của genreSlice, fetch 1 lần cho cả app
   useEffect(() => {
     dispatch(fetchGenres());
@@ -43,7 +43,15 @@ export default function Header() {
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
   }, []);
-
+  // lấy dữ liệu ảnh và username của user hiện tại từ backend (nếu đã login) để lưu vào store
+  useEffect(() => {
+    fetch("/api/auth/me", { credentials: "include" })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (data?.username) dispatch(loginSuccess({ username: data.username, avatarUrl: data.avatarUrl ?? null }));
+        })
+        .catch(() => {});
+  }, [dispatch]);
   const onSearch = (e: React.FormEvent) => {
     e.preventDefault();
     if (keyword.trim()) navigate(`/search?q=${encodeURIComponent(keyword.trim())}`);
@@ -60,7 +68,7 @@ export default function Header() {
     <header>
       <div className="header-top">
         <div className="logo-buffalo">
-          <Link to="/">
+          <Link to="/ " onClick={handleScrollToTop}>
             <img className="logo-sang" src="/images/logo-nolinre.png" alt="NoLinre" />
             <img className="logo-toi" src="/images/logo-nolinre-kem.png" alt="NoLinre" />
           </Link>
@@ -68,11 +76,11 @@ export default function Header() {
 
         <nav className="nav_menu">
           <ul>
-            <li><NavLink to="/">Trang chủ</NavLink></li>
-            <li><NavLink to="/library">Tủ truyện</NavLink></li>
-            <li><NavLink to="/top-works">Top Tác Phẩm</NavLink></li>
-            <li><NavLink to="/top-authors">Top Tác Giả</NavLink></li>
-            <li><NavLink to="/discussions">Thảo luận</NavLink></li>
+            <li><NavLink to="/" onClick={handleScrollToTop}>Trang chủ</NavLink></li>
+            <li><NavLink to="/library" onClick={handleScrollToTop}>Tủ truyện</NavLink></li>
+            <li><NavLink to="/top-works" onClick={handleScrollToTop}>Top Tác Phẩm</NavLink></li>
+            <li><NavLink to="/top-authors" onClick={handleScrollToTop}>Top Tác Giả</NavLink></li>
+            <li><NavLink to="/discussions" onClick={handleScrollToTop}>Thảo luận</NavLink></li>
 
             <li className="genre-dropdown">
               <a href="#" className="genre-dropdown-toggle" onClick={(e) => e.preventDefault()}>Thể loại</a>
@@ -92,7 +100,13 @@ export default function Header() {
             ) : (
               <li className={`user-dropdown${userOpen ? " active" : ""}`} ref={userRef}>
                 <a href="#" className="user-toogle" onClick={(e) => { e.preventDefault(); setUserOpen(!userOpen); }}>
-                  <img src={user.avatarUrl ?? "/images/default-avt.jpg"} alt="Avatar" className="user-avatar" />
+                  <img
+                      src={user.avatarUrl || "/images/default-avt.jpg"}
+                      alt="Avatar"
+                      className="user-avatar"
+                      referrerPolicy="no-referrer"
+                      onError={(e) => { e.currentTarget.src = "/images/default-avt.jpg"; }}
+                  />
                   <span>{user.username}</span>
                 </a>
                 <ul className="user-menu">

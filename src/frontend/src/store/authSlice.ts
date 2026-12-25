@@ -27,8 +27,8 @@ const authSlice = createSlice({
   },
   reducers: {
     // payload: username vừa đăng nhập thành công ở trang Login
-    loginSuccess(state, action: PayloadAction<string>) {
-      state.user = { username: action.payload, avatarUrl: null };
+    loginSuccess(state, action: PayloadAction<DisplayUser>) {
+      state.user = action.payload;
     },
   },
   extraReducers: (builder) => {

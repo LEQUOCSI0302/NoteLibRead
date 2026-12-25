@@ -1,11 +1,12 @@
-import { BrowserRouter, Outlet, Route, Routes, useParams, useSearchParams } from "react-router-dom";
+import {BrowserRouter, Outlet, Route, Routes, useLocation, useParams, useSearchParams} from "react-router-dom";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
-import Home from "./pages/Home";
-import Library from "./pages/Library";
-import Login from "./pages/Login";
-import Register from "./pages/Register";
+import Home from "./pages/home/Home";
+import Library from "./pages/library/Library";
+import Login from "./pages/login/Login";
+import Register from "./pages/register/Register";
 import PlaceholderPage from "./pages/PlaceholderPage";
+import {useEffect} from "react";
 
 // Layout cho các trang thường: Header + nội dung + Footer.
 // Trang Đăng nhập / Đăng ký tự render Header/Footer bên trong wrapper riêng của chúng
@@ -39,10 +40,27 @@ function SearchPage() {
     />
   );
 }
+/*
+  useLocation lấy thông tin của URL hiện tại của trang web
+  pathnamme là đường dẫn
+  hash là phần neo (#)
+ */
+function ScrollToTop(){
+  const { pathname,hash } = useLocation();
+  useEffect(() => {
+    if(!hash){
+      window.scroll({ top: 0,behavior: "instant" as ScrollBehavior });
+
+    }
+  }, [pathname,hash]);
+  return null;
+}
+
 
 export default function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
         <Routes>
           <Route element={<MainLayout />}>
             <Route path="/" element={<Home />} />

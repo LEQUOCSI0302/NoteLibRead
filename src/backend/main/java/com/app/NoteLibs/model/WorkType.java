@@ -7,7 +7,7 @@ import lombok.Generated;
 import java.util.List;
 
 @Entity
-@Table(name = "work_type")
+@Table(name = "work_types")
 @Data
 public class WorkType {
     /* khóa chính */

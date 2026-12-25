@@ -50,6 +50,47 @@ public class UserService implements UserDetailsService {
         user.setCreatedAt(LocalDateTime.now());
         return userRepository.save(user);
     }
+    /*
+    Kiểm tra xem đã có tài khoản gmail đó đăng nhập chưa
+     */
+    @Transactional
+    public User findOrCreateGoogleUser(String email, String name, String picture) {
+        String normalizedEmail = email.trim().toLowerCase();
+        User user = userRepository.findByEmail(normalizedEmail).orElseGet(() -> {
+            User newUser = new User();
+            newUser.setUsername(generateUniqueUsername(normalizedEmail));
+            newUser.setEmail(normalizedEmail);
+            newUser.setPasswordHash(passwordEncoder.encode(java.util.UUID.randomUUID().toString()));
+            newUser.setRole(UserRole.USER);
+            newUser.setNickname(name);
+            newUser.setAvatarUrl(picture);
+            newUser.setReputation(0);
+            newUser.setVerified(true);
+            newUser.setBanned(false);
+            newUser.setSuspicious(false);
+            newUser.setCreatedAt(LocalDateTime.now());
+            return newUser;
+        });
+        user.setLastLoginAt(LocalDateTime.now());
+        return userRepository.save(user);
+    }
+    /*
+    Lấy username từ email
+     */
+    private String generateUniqueUsername(String email) {
+        String base = email.substring(0, email.indexOf('@'))
+                .replaceAll("[^a-zA-Z0-9_]", "_");
+        if (base.length() > 40) {
+            base = base.substring(0, 40);
+        }
+        String candidate = base;
+        int suffix = 1;
+        while (userRepository.existsByUsername(candidate)) {
+            candidate = base + suffix;
+            suffix++;
+        }
+        return candidate;
+    }
 
     public boolean isUsernameTaken(String username) {
         return userRepository.existsByUsername(username);
